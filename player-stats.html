@@ -19,7 +19,7 @@ table{width:100%;border-collapse:collapse;background:var(--panel);border:1px sol
 <div class="foot">Дані надходять із серверного FDPlayerStats. Оновлення: <span id="updated">—</span>. Публічна таблиця не показує банківські дані.</div>
 </main>
 <script>
-const API='https://YOUR-CLOUDFLARE-TUNNEL-HOSTNAME';
+const API='https://hood-wairable-vehicles-director.trycloudflare.com';
 const $=id=>document.getElementById(id);
 const fmt=n=>new Intl.NumberFormat('uk-UA').format(n||0);
 const duration=s=>{s=Math.max(0,s|0);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`${d}д ${h}г`:h?`${h}г ${m}хв`:`${m}хв`};
