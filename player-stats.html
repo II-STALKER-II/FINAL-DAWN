@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FINAL DAWN | Статистика гравців</title>
+<style>
+:root{color-scheme:dark;--bg:#07120e;--panel:#0d2018;--line:#234433;--green:#9bff45;--muted:#9bb5a7;--white:#eef7f0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#173a28 0,transparent 55%),var(--bg);color:var(--white);font:16px/1.5 Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:32px 20px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{color:var(--green);font-weight:800;letter-spacing:.08em}.status{color:var(--muted);font-size:13px}h1{font-size:clamp(32px,6vw,58px);margin:36px 0 8px}p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px 0}.card{background:linear-gradient(145deg,#10281d,#091710);border:1px solid var(--line);border-radius:12px;padding:18px}.value{font-size:30px;color:var(--green);font-weight:800}.label{color:var(--muted);font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}select,input,button{background:#0b1b13;border:1px solid var(--line);color:var(--white);padding:12px;border-radius:8px}button{background:var(--green);color:#10200e;font-weight:800;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line)}th{color:var(--green);font-size:12px;text-transform:uppercase}td.num{text-align:right;font-variant-numeric:tabular-nums}
+.error{color:#ff9b8d}.foot{margin-top:28px;color:var(--muted);font-size:12px}
+</style></head><body><main>
+<header class="top"><div class="brand">FINAL DAWN / REACTOR</div><div class="status" id="status">Підключення до статистики…</div></header>
+<h1>Статистика гравців</h1><p>Результати виживання на сервері FINAL DAWN.</p>
+<section class="cards" id="summary"></section>
+<div class="controls"><select id="category"><option value="aiKills">Вбивства ботів</option><option value="infectedKills">Заражені</option><option value="animalKills">Тварини</option><option value="playerKills">PvP</option><option value="playtimeSeconds">Час гри</option></select><input id="search" placeholder="Пошук гравця"><button id="refresh">Оновити</button></div>
+<table><thead><tr><th>#</th><th>Гравець</th><th>Результат</th><th>Час гри</th><th>PvP</th><th>Смерті</th></tr></thead><tbody id="rows"><tr><td colspan="6">Очікування даних…</td></tr></tbody></table>
+<div class="foot">Дані надходять із серверного FDPlayerStats. Оновлення: <span id="updated">—</span>. Публічна таблиця не показує банківські дані.</div>
+</main>
+<script>
+const API='https://YOUR-CLOUDFLARE-TUNNEL-HOSTNAME';
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('uk-UA').format(n||0);
+const duration=s=>{s=Math.max(0,s|0);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`${d}д ${h}г`:h?`${h}г ${m}хв`:`${m}хв`};
+let players=[];
+function card(label,value){return `<div class="card"><div class="value">${value}</div><div class="label">${label}</div></div>`}
+async function load(){
+ if(API.includes('YOUR-CLOUDFLARE')){$('status').textContent='Потрібно вказати адресу Cloudflare Tunnel';$('status').className='status error';return}
+ try{
+  const [s,l]=await Promise.all([fetch(API+'/v1/stats/summary',{cache:'no-store'}),fetch(API+'/v1/stats/leaderboard?category='+$('category').value+'&limit=100',{cache:'no-store'})]);
+  if(!s.ok||!l.ok)throw Error('API unavailable');
+  const summary=await s.json(),board=await l.json();players=board.players;
+  $('summary').innerHTML=card('Гравців у базі',fmt(summary.playersTracked))+card('Вбивства ботів',fmt(summary.totals.aiKills))+card('Заражені',fmt(summary.totals.infectedKills))+card('Тварини',fmt(summary.totals.animalKills))+card('PvP-вбивства',fmt(summary.totals.playerKills))+card('Час гри сумарно',duration(summary.totals.playtimeSeconds));
+  $('status').textContent='Дані сервера доступні';$('status').className='status';$('updated').textContent=new Date(summary.updated).toLocaleString('uk-UA');render();
+ }catch(e){$('status').textContent='Статистика тимчасово недоступна';$('status').className='status error';$('rows').innerHTML='<tr><td colspan="6">Не вдалося отримати дані з API.</td></tr>'}
+}
+function render(){const q=$('search').value.toLowerCase(),k=$('category').value;const list=players.filter(p=>p.name.toLowerCase().includes(q));$('rows').innerHTML=list.map((p,i)=>`<tr><td>${i+1}</td><td>${p.name}</td><td class="num">${k==='playtimeSeconds'?duration(p[k]):fmt(p[k])}</td><td class="num">${duration(p.playtimeSeconds)}</td><td class="num">${fmt(p.playerKills)}</td><td class="num">${fmt(p.deaths)}</td></tr>`).join('')||'<tr><td colspan="6">Немає результатів</td></tr>'}
+$('refresh').onclick=load;$('category').onchange=load;$('search').oninput=render;load();setInterval(load,60000);
+</script></body></html>
