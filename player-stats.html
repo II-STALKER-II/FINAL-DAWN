@@ -2,217 +2,144 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07120e">
-<title>FINAL DAWN / REACTOR — Статистика</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e12">
+<title>FINAL DAWN — Центр статистики</title>
 <style>
-:root{color-scheme:dark;--bg:#07120e;--panel:#0d2018;--panel2:#10271c;--line:#254633;--green:#a4ff4f;--green2:#78d936;--text:#edf6ef;--muted:#9bb4a5;--red:#ff9385;--amber:#ffd27a}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#1b432c 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
-a{color:var(--green);text-decoration:none}
-a:hover{text-decoration:underline}
-main{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:30px 0 56px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:0 0 17px}
-.brand{font-weight:900;letter-spacing:.08em;color:var(--green)}
-.connection{font-size:12px;color:var(--amber);text-align:right}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:42px 0 10px;letter-spacing:-.035em}
-.lead{color:var(--muted);margin:0 0 26px}
-.panel{background:linear-gradient(145deg,#10271c,#091710);border:1px solid var(--line);border-radius:13px;padding:18px;margin:18px 0}
-.panel-title{font-weight:800;margin:0 0 12px}
-.connection-row,.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-input,select,button{font:inherit;border-radius:8px;border:1px solid var(--line);padding:11px 13px;background:#081710;color:var(--text);min-height:42px}
-input[type=url]{flex:1;min-width:min(100%,340px)}
-button{background:var(--green);border-color:var(--green);color:#10200d;font-weight:800;cursor:pointer}
-button.secondary{background:#10271c;color:var(--text);border-color:var(--line)}
-button:hover{filter:brightness(1.08)}
-.hint{font-size:12px;color:var(--muted);margin:10px 0 0}
-.status{font-size:13px;margin-top:10px;color:var(--muted)}
-.status.ok{color:var(--green)}.status.error{color:var(--red)}.status.warn{color:var(--amber)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:22px 0}
-.card{background:linear-gradient(145deg,#10271c,#091710);border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}
-.value{font-size:clamp(23px,4vw,32px);font-weight:900;color:var(--green);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.label{font-size:12px;color:var(--muted);margin-top:3px}
-.toolbar{margin:22px 0 12px}
-.toolbar select{min-width:180px}
-.toolbar input{flex:1;min-width:180px}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-table{width:100%;border-collapse:collapse;min-width:680px}
-th,td{padding:13px 12px;border-bottom:1px solid #1d3828;text-align:left}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--green);background:#10271c}
-td.num{text-align:right;font-variant-numeric:tabular-nums}
-tbody tr:hover{background:#11291d}
-tbody tr:last-child td{border-bottom:0}
-.empty{text-align:center;color:var(--muted);padding:24px}
-.player-link{color:var(--text);font-weight:700}
-footer{color:var(--muted);font-size:12px;margin-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:650px){main{width:min(100% - 24px,1120px);padding-top:18px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}header{align-items:flex-start}.connection{max-width:48%}.panel{padding:14px}}
+:root{color-scheme:dark;--bg:#090e12;--surface:#10171e;--surface2:#151f27;--line:#27353e;--text:#e7eef2;--muted:#a1afb8;--accent:#a4f46b;--cyan:#83c9d7;--danger:#ff9e8f;--amber:#eac67a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#22352a66 0%,transparent 40%),radial-gradient(ellipse at 6% 15%,#17313a55 0%,transparent 43%),var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.shell{width:min(1420px,calc(100% - 48px));margin:auto}.top{border-bottom:1px solid var(--line);background:#0b1116c9}.top-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:74px}.brand{display:flex;align-items:center;gap:12px;white-space:nowrap}.emblem{width:40px;height:40px;display:grid;place-items:center;border:1px solid #a4f46b88;transform:skew(-8deg);background:#a4f46b14;color:var(--accent);font-weight:900;letter-spacing:-1px;font-size:19px}.brand strong{display:block;font-size:18px;letter-spacing:.1em;line-height:1.15}.brand small{color:var(--muted);font-size:11px;letter-spacing:.15em}.top-nav{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:13px}.nav-active{color:var(--accent);font-weight:700}.connection{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block;flex:none}.connection[data-state=online] .dot,.online .dot{background:var(--accent);box-shadow:0 0 12px #a4f46b70}.connection[data-state=error] .dot{background:var(--danger)}
+main{padding:36px 0 46px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}.hero h1{font-size:clamp(32px,4.5vw,53px);line-height:1.04;margin:0 0 12px;letter-spacing:-.04em;font-weight:800}.hero p{color:var(--muted);margin:0}.refresh{border:1px solid var(--line);padding:10px 16px;background:var(--surface2);color:var(--text);border-radius:7px;font-weight:650;white-space:nowrap}.refresh:hover{border-color:var(--accent);color:var(--accent)}.server-panel{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:1px;border:1px solid var(--line);border-radius:12px;background:var(--line);overflow:hidden;margin-bottom:20px}.server-card{background:linear-gradient(150deg,#18252a,#10171e);padding:22px 24px;min-height:140px;position:relative}.server-card.primary{background:linear-gradient(140deg,#1e3025,#111d1c);border-top:2px solid var(--accent);padding-top:20px}.label{color:var(--muted);font-size:12px;letter-spacing:.055em;font-weight:650;text-transform:uppercase}.big{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.2;margin:5px 0;color:var(--text);font-variant-numeric:tabular-nums}.primary .big{color:var(--accent)}.big .max{font-size:20px;color:var(--muted);font-weight:500}.detail{color:var(--muted);font-size:12px}.capacity{height:5px;border-radius:3px;background:#33453a;margin:13px 0 6px;overflow:hidden}.capacity>div{height:100%;background:var(--accent);width:0;transition:width .25s}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:28px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:16px 17px;min-width:0}.stat strong{display:block;color:var(--cyan);font-size:clamp(20px,2.2vw,30px);font-variant-numeric:tabular-nums;line-height:1.18;margin:5px 0 0;overflow-wrap:anywhere}.stat:last-child strong{font-size:clamp(17px,1.8vw,24px)}.section{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}.section-head{padding:20px 22px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}.section-head h2{font-size:21px;letter-spacing:-.02em;margin:0}.count{color:var(--muted);font-size:12px}.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:0 22px 17px}.tabs{display:flex;gap:5px;background:var(--bg);padding:4px;border:1px solid var(--line);border-radius:8px}.tab{border:0;border-radius:5px;background:transparent;color:var(--muted);padding:8px 11px;font-weight:650;white-space:nowrap}.tab[aria-selected=true]{background:#28382a;color:var(--accent)}.tab .n{font-size:11px;color:inherit;margin-left:5px}.controls{display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end}input,select{border:1px solid var(--line);background:#0b1217;color:var(--text);padding:10px 12px;border-radius:7px;min-height:40px}input{width:min(240px,100%);min-width:145px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:14px 18px;text-align:left;border-top:1px solid #24323b}th{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;background:#0c1319}td{font-variant-numeric:tabular-nums}td:first-child,th:first-child{padding-left:22px}tbody tr:hover{background:#182229}td.name{font-weight:700;max-width:320px;overflow-wrap:anywhere}td.num,th.num{text-align:right}td.result{color:var(--cyan);font-weight:700}td:last-child,th:last-child{padding-right:22px}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:5px;padding:4px 8px;font-size:11px;white-space:nowrap;font-weight:700;background:#253039;color:var(--muted)}.pill.online{background:#253c2b;color:var(--accent)}.pill.offline{color:#b8c0c6}.pill.unknown{color:var(--amber);background:#332c20}.pill .dot{width:6px;height:6px}.empty{color:var(--muted);text-align:center;padding:30px 20px}.section-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 22px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.notice{padding:10px 22px;color:var(--amber);background:#29241a;font-size:12px;border-top:1px solid #453c28}.notice[hidden]{display:none}.roster{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}.roster[hidden]{display:none}.roster-label{color:var(--muted);font-weight:700;align-self:center;margin-right:8px}.roster-name{border:1px solid #354b35;border-radius:5px;color:var(--accent);padding:4px 9px;background:#213426;overflow-wrap:anywhere}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:22px}.footer a{color:var(--cyan)}.error{color:var(--danger)!important}
+@media(max-width:950px){.top-nav{display:none}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.tools{justify-content:flex-start}.controls{justify-content:flex-start}}@media(max-width:640px){.shell{width:calc(100% - 24px)}.top-inner{min-height:62px;gap:8px}.brand strong{font-size:15px}.emblem{width:34px;height:34px;font-size:16px}.brand small{font-size:10px}.connection{font-size:10px}.hero{align-items:flex-start;gap:10px;flex-direction:column}main{padding-top:24px}.server-panel{grid-template-columns:repeat(2,minmax(0,1fr))}.server-card{padding:16px;min-height:116px}.server-card.primary{grid-column:span 2;padding:17px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:last-child{grid-column:span 2}.section-head,.tools{padding-left:14px;padding-right:14px}.controls{width:100%}input,select{flex:1;max-width:100%;width:100%;min-width:130px}.tab{padding:8px}.top-inner .connection{max-width:110px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <div class="brand">FINAL DAWN / REACTOR</div>
-  <div id="connectionBadge" class="connection">Підключення…</div>
-</header>
-
-<h1>Статистика гравців</h1>
-<p class="lead">Результати виживання на сервері FINAL DAWN.</p>
-
-<section class="panel" aria-labelledby="apiTitle">
-  <h2 class="panel-title" id="apiTitle">Підключення до сервера статистики</h2>
-  <div id="status" class="status" role="status" aria-live="polite">Автоматичне підключення до FINAL DAWN…</div>
-  <p class="hint">Дані оновлюються кожні 30 секунд. Ручне налаштування адреси не потрібне.</p>
-  <div id="serverOnline" class="status" role="status">Перевірка онлайн сервера…</div>
-  <p id="onlineNames" class="hint" hidden></p>
-</section>
-
-<section class="cards" id="summary" aria-live="polite">
-  <div class="card"><div class="value">—</div><div class="label">Гравців у базі</div></div>
-  <div class="card"><div class="value">—</div><div class="label">Вбивства ботів</div></div>
-  <div class="card"><div class="value">—</div><div class="label">Заражені</div></div>
-  <div class="card"><div class="value">—</div><div class="label">Тварини</div></div>
-  <div class="card"><div class="value">—</div><div class="label">PvP-вбивства</div></div>
-  <div class="card"><div class="value">—</div><div class="label">Сумарний час гри</div></div>
-</section>
-
-<div class="toolbar">
-  <select id="category" aria-label="Категорія рейтингу">
-    <option value="aiKills">Вбивства ботів</option>
-    <option value="infectedKills">Вбивства заражених</option>
-    <option value="animalKills">Вбивства тварин</option>
-    <option value="playerKills">PvP-вбивства</option>
-    <option value="playtimeSeconds">Час гри</option>
-  </select>
-  <input id="search" type="search" placeholder="Пошук гравця…" aria-label="Пошук гравця">
-  <button id="refreshBtn" class="secondary" type="button">Оновити</button>
-</div>
-
-<div class="table-wrap">
-<table>
-  <thead><tr><th>#</th><th>Гравець</th><th style="text-align:right">Результат</th><th style="text-align:right">Час гри</th><th style="text-align:right">PvP</th><th style="text-align:right">Смерті</th></tr></thead>
-  <tbody id="rows"><tr><td colspan="6" class="empty">Очікування підключення…</td></tr></tbody>
-</table>
-</div>
-
-<footer>
-  <span>FINAL DAWN · REACTOR · PLAYER STATISTICS</span>
-  <span>Оновлено: <time id="updated">—</time></span>
-</footer>
+<header class="top"><div class="shell top-inner">
+  <div class="brand"><div class="emblem" aria-hidden="true">FD</div><div><strong>FINAL DAWN</strong><small>DAYZ · DEER ISLE</small></div></div>
+  <nav class="top-nav" aria-label="Навігація"><span class="nav-active" aria-current="page">Статистика</span><a href="https://discord.gg/Cvxahhk8fR">Discord</a></nav>
+  <div class="connection" id="connection" data-state="loading" role="status"><span class="dot"></span><span id="connectionText">Підключення</span></div>
+</div></header>
+<main class="shell">
+  <section class="hero"><div><h1>Центр статистики</h1><p>Рейтинг виживших і стан сервера FINAL DAWN.</p></div><button type="button" class="refresh" id="refresh">↻ Оновити</button></section>
+  <section class="server-panel" aria-label="Гравці сервера">
+    <div class="server-card primary"><div class="label">Зараз онлайн</div><div class="big"><span id="onlineCount">—</span><span class="max"> / 50</span></div><div class="capacity" aria-hidden="true"><div id="capacityBar"></div></div><div class="detail" id="serverDetail">Перевірка сервера…</div></div>
+    <div class="server-card"><div class="label">Офлайн</div><div class="big" id="offlineCount">—</div><div class="detail" id="offlineDetail">Потрібен актуальний список онлайн</div></div>
+    <div class="server-card"><div class="label">Усього в базі</div><div class="big" id="totalCount">—</div><div class="detail">Усі зареєстровані виживші</div></div>
+  </section>
+  <div class="roster" id="roster" hidden><span class="roster-label">У грі зараз</span><div id="rosterNames" style="display:contents"></div></div>
+  <section class="stats" aria-label="Загальна статистика">
+    <div class="stat"><div class="label">Боти</div><strong id="aiKills">—</strong></div>
+    <div class="stat"><div class="label">Заражені</div><strong id="infectedKills">—</strong></div>
+    <div class="stat"><div class="label">Тварини</div><strong id="animalKills">—</strong></div>
+    <div class="stat"><div class="label">PvP-вбивства</div><strong id="playerKills">—</strong></div>
+    <div class="stat"><div class="label">Загальний час гри</div><strong id="playtimeSeconds">—</strong></div>
+  </section>
+  <section class="section" aria-labelledby="rating">
+    <div class="section-head"><h2 id="rating">Рейтинг гравців</h2><span class="count" id="resultCount">—</span></div>
+    <div class="tools">
+      <div class="tabs" role="tablist" aria-label="Статус гравців">
+        <button class="tab" role="tab" aria-selected="true" type="button" data-filter="all">Усі<span class="n" id="tabAll">—</span></button>
+        <button class="tab" role="tab" aria-selected="false" type="button" data-filter="online">Онлайн<span class="n" id="tabOnline">—</span></button>
+        <button class="tab" role="tab" aria-selected="false" type="button" data-filter="offline">Офлайн<span class="n" id="tabOffline">—</span></button>
+      </div>
+      <div class="controls"><select id="category" aria-label="Категорія рейтингу">
+        <option value="aiKills">Вбивства ботів</option><option value="infectedKills">Заражені</option><option value="animalKills">Тварини</option><option value="playerKills">PvP-вбивства</option><option value="playtimeSeconds">Час гри</option>
+      </select><input id="search" placeholder="Пошук за ніком…" aria-label="Пошук гравця" type="search"></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>Гравець</th><th>Статус</th><th class="num">Результат</th><th class="num">Час гри</th><th class="num">PvP</th><th class="num">Смерті</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Завантаження…</td></tr></tbody></table></div>
+    <div class="notice" id="liveNotice" hidden></div>
+    <div class="section-foot"><span id="updated">Оновлення кожні 30 секунд</span><button type="button" class="refresh" id="more" hidden>Показати ще</button></div>
+  </section>
+  <footer class="footer"><span>FINAL DAWN · Статистика серверу</span><a href="https://discord.gg/Cvxahhk8fR">Спільнота Discord ↗</a></footer>
 </main>
 <script>
 (() => {
-  'use strict';
-  const $ = id => document.getElementById(id);
-  const API = 'https://fd-webbridge-router.santer8.workers.dev';
-  let players = [];
-  let controller = null;
-  let generation = 0;
-  let loaded = false;
-  let lastCategory = "";
-
-  const number = n => new Intl.NumberFormat('uk-UA').format(Number(n) || 0);
-  const duration = seconds => {
-    let s = Math.max(0, Math.floor(Number(seconds) || 0));
-    const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
-    const unit = (n, name) => new Intl.NumberFormat('uk-UA',{style:'unit',unit:name,unitDisplay:'long'}).format(n);
-    if (d) return unit(d,'day') + ' ' + unit(h,'hour');
-    if (h) return unit(h,'hour') + ' ' + unit(m,'minute');
-    return unit(m,'minute');
-  };
-  const setStatus = (message, type='') => {
-    $('status').textContent = message;
-    $('status').className = 'status ' + type;
-    $('connectionBadge').textContent = type === 'ok' ? 'API ПІДКЛЮЧЕНО' : type === 'error' ? 'ПОМИЛКА ПІДКЛЮЧЕННЯ' : 'API НЕ ПІДКЛЮЧЕНО';
-  };
-  const getJson = async (path, signal) => {
-    const response = await fetch(API + path, {cache:'no-store', signal});
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
-  };
-  const card = (label, value) => `<div class="card"><div class="value">${value}</div><div class="label">${label}</div></div>`;
-
-  function renderRows() {
-    const query = $('search').value.trim().toLocaleLowerCase('uk');
-    const key = $('category').value;
-    const filtered = players.filter(p => String(p.name || '').toLocaleLowerCase('uk').includes(query));
-    $('rows').innerHTML = filtered.length ? filtered.map((p, i) => `
-      <tr>
-        <td>${i + 1}</td>
-        <td><span class="player-link">${escapeHtml(p.name || 'Unknown')}</span></td>
-        <td class="num">${key === 'playtimeSeconds' ? duration(p[key]) : number(p[key])}</td>
-        <td class="num">${duration(p.playtimeSeconds)}</td>
-        <td class="num">${number(p.playerKills)}</td>
-        <td class="num">${number(p.deaths)}</td>
-      </tr>`).join('') : '<tr><td colspan="6" class="empty">Гравців не знайдено.</td></tr>';
-  }
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-
-  async function load() {
-    controller?.abort();
-    const request = ++generation;
-    const category = $('category').value;
-    if (lastCategory && lastCategory !== category) {
-      players = [];
-      $('rows').innerHTML = '<tr><td colspan="6" class="empty">Завантаження рейтингу…</td></tr>';
-    }
-    const current = new AbortController();
-    controller = current;
-    const timer = setTimeout(() => current.abort(), 18000);
-    try {
-      if (!loaded) setStatus('Перевіряю з’єднання…');
-      const statusRequest = getJson('/v1/status', current.signal).then(server => {
-        if (request !== generation) return;
-        const valid = Number.isInteger(server.online) && server.online >= 0;
-        $('serverOnline').textContent = valid ? 'Сервер онлайн · Гравців зараз: ' + number(server.online) + '/50' : 'Онлайн сервера невідомий';
-        $('serverOnline').className = 'status ' + (valid ? 'ok' : 'warn');
-        const names = server.livePlayersAvailable && Array.isArray(server.livePlayers) ? server.livePlayers.map(p => p.name).filter(n => typeof n === 'string') : [];
-        $('onlineNames').textContent = names.length ? names.join(' · ') : '';
-        $('onlineNames').hidden = !names.length;
-      }).catch(() => {
-        if (request !== generation) return;
-        $('serverOnline').textContent = 'Статус сервера тимчасово недоступний';
-        $('serverOnline').className = 'status warn';
-        $('onlineNames').hidden = true;
-      });
-      const [summary, board] = await Promise.all([
-        getJson('/v1/stats/summary', current.signal),
-        getJson('/v1/stats/leaderboard?category=' + encodeURIComponent(category) + '&limit=100', current.signal)
-      ]);
-      await statusRequest;
-      if (request !== generation) return;
-      if (!summary.totals || !Array.isArray(board.players)) throw new Error('API повернув неочікуваний формат даних.');
-      players = board.players;
-      lastCategory = category;
-      const t = summary.totals;
-      $('summary').innerHTML =
-        card('Гравців у базі', number(summary.playersTracked)) +
-        card('Вбивства ботів', number(t.aiKills)) +
-        card('Заражені', number(t.infectedKills)) +
-        card('Тварини', number(t.animalKills)) +
-        card('PvP-вбивства', number(t.playerKills)) +
-        card('Сумарний час гри', duration(t.playtimeSeconds));
-      $('updated').textContent = new Date(summary.updated).toLocaleString('uk-UA');
-      loaded = true;
-      setStatus('З’єднання успішне. Статистику завантажено.', 'ok');
-      renderRows();
-    } catch (error) {
-      if (request !== generation) return;
-      setStatus('API тимчасово недоступний. Повторна спроба автоматично через 30 секунд.' + (loaded ? ' Показано останні отримані дані.' : ''), 'error');
-      if (!loaded) $('rows').innerHTML = '<tr><td colspan="6" class="empty">Очікуємо відновлення підключення…</td></tr>';
-    } finally {
-      current.abort();
-      clearTimeout(timer);
-      if (request === generation) controller = null;
-    }
-  }
-
-  $('refreshBtn').addEventListener('click', load);
-  $('category').addEventListener('change', load);
-  $('search').addEventListener('input', renderRows);
-  load();
-  setInterval(() => { if (!controller) load(); }, 30000);
+'use strict';
+const API='https://fd-webbridge-router.santer8.workers.dev';
+const $=id=>document.getElementById(id), fmt=n=>new Intl.NumberFormat('uk-UA').format(Number(n)||0);
+const unit=(n,u)=>new Intl.NumberFormat('uk-UA',{style:'unit',unit:u,unitDisplay:'long'}).format(n);
+const duration=n=>{const s=Math.max(0,Math.floor(Number(n)||0)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?unit(d,'day')+' '+unit(h,'hour'):h?unit(h,'hour')+' '+unit(m,'minute'):unit(m,'minute')};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let players=[],summary=null,live=null,filter='all',controller=null,generation=0,boardCategory='',hasPaging=false,pageSize=100,boardTotal=null,stale=false;
+function getState(p){
+ if(!live?.complete)return 'unknown';
+ const name=String(p.name||'');
+ if(!name)return 'unknown';
+ if(!live.names.has(name))return 'offline';
+ return live.names.get(name)===1&&players.filter(x=>x.name===name).length===1&&players.length===boardTotal?'online':'unknown';
+}
+function render(){
+ const online=live?.online;
+ $('onlineCount').textContent=Number.isInteger(online)?fmt(online):'—';
+ $('capacityBar').style.width=Number.isInteger(online)?Math.min(100,online*2)+'%':'0';
+ $('serverDetail').textContent=Number.isInteger(online)?'Сервер доступний':'Статус сервера недоступний';
+ $('totalCount').textContent=summary?fmt(summary.playersTracked):'—';
+ const states=players.map(getState);
+ const knownAll=live?.complete&&Number.isInteger(boardTotal)&&players.length===boardTotal&&!states.includes('unknown');
+ const offline=knownAll?states.filter(s=>s==='offline').length:null;
+ $('offlineCount').textContent=offline===null?'—':fmt(offline);
+ $('offlineDetail').textContent=offline===null?'Очікуємо повний LIVE-список':'Не підключені зараз';
+ $('tabAll').textContent=summary?fmt(summary.playersTracked):'—';
+ $('tabOnline').textContent=Number.isInteger(online)?fmt(online):'—';
+ $('tabOffline').textContent=offline===null?'—':fmt(offline);
+ $('roster').hidden=!live?.complete||!live.list.length;
+ $('rosterNames').replaceChildren();
+ if(live?.complete)for(const name of live.list){const item=document.createElement('span');item.className='roster-name';item.textContent=name;$('rosterNames').append(item)}
+ for(const k of ['aiKills','infectedKills','animalKills','playerKills','playtimeSeconds'])$(''+k).textContent=summary?(k==='playtimeSeconds'?duration(summary.totals[k]):fmt(summary.totals[k])):'—';
+ const key=boardCategory||$('category').value,q=$('search').value.trim().toLocaleLowerCase('uk');
+ const selected=players.map((p,i)=>({p,i,status:states[i]})).filter(x=>(filter==='all'||x.status===filter)&&String(x.p.name||'').toLocaleLowerCase('uk').includes(q));
+ const label={online:'ОНЛАЙН',offline:'ОФЛАЙН',unknown:'НЕВІДОМО'};
+ $('rows').innerHTML=selected.length?selected.map(({p,i,status})=>`<tr><td>${i+1}</td><td class="name">${esc(p.name||'Невідомий')}</td><td><span class="pill ${status}"><span class="dot"></span>${label[status]}</span></td><td class="num result">${key==='playtimeSeconds'?duration(p[key]):fmt(p[key])}</td><td class="num">${duration(p.playtimeSeconds)}</td><td class="num">${fmt(p.playerKills)}</td><td class="num">${fmt(p.deaths)}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">${filter!=='all'&&!live?.complete?'LIVE-список імен поки недоступний.':summary?'Немає гравців за вибраними умовами.':'Очікування даних сервера…'}</td></tr>`;
+ $('resultCount').textContent=summary?'Показано '+fmt(selected.length)+' із '+fmt(summary.playersTracked):'—';
+ const notices=[];
+ if(!live?.complete)notices.push('Персональні статуси з’являться після підключення FDPlayerStats LIVE. Кількість онлайн уже доступна.');
+ else if(!knownAll)notices.push('Частина персональних статусів невідома: список неповний або імена повторюються.');
+ if(summary&&players.length<summary.playersTracked)notices.push(hasPaging?'Завантажено не всі записи рейтингу.':'Поточний API повертає лише перші 100 записів.');
+ if(stale)notices.push('Збережена статистика останнього успішного запиту; повтор через 30 секунд.');
+ $('liveNotice').textContent=notices.join(' ');$('liveNotice').hidden=!notices.length;
+ $('more').hidden=!(hasPaging&&players.length<boardTotal);
+ $('updated').textContent=summary?'Дані: '+new Date(summary.updated).toLocaleString('uk-UA')+' · Оновлення кожні 30 с':'Оновлення кожні 30 секунд';
+}
+async function json(path,signal){const r=await fetch(API+path,{cache:'no-store',signal});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+function connection(state,text){$('connection').dataset.state=state;$('connectionText').textContent=text}
+async function load(){
+ controller?.abort();const id=++generation,c=new AbortController();controller=c;
+ const cat=$('category').value;let want=Math.max(pageSize,100);const timeout=setTimeout(()=>c.abort(),20000);
+ if(boardCategory!==cat){players=[];boardTotal=null;hasPaging=false;boardCategory=cat;pageSize=100;want=100;render()}
+ const statusTask=json('/v1/status',c.signal).then(s=>{
+   if(id!==generation)return;
+   const online=Number.isInteger(s.online)&&s.online>=0?s.online:null;
+   const list=s.livePlayersAvailable&&Array.isArray(s.livePlayers)?s.livePlayers.map(x=>x.name).filter(x=>typeof x==='string'&&x.length>0):[];
+   const names=new Map();for(const n of list)names.set(n,(names.get(n)||0)+1);
+   live={online,list,names,complete:online===0||(s.livePlayersAvailable===true&&online!==null&&list.length===online)};
+   render();
+ }).catch(()=>{if(id===generation){live=null;render()}});
+ try{
+   const [total,first]=await Promise.all([json('/v1/stats/summary',c.signal),json('/v1/stats/leaderboard?category='+encodeURIComponent(cat)+'&limit=100&offset=0',c.signal)]);
+   if(!total.totals||!Number.isInteger(total.playersTracked)||!Array.isArray(first.players))throw Error('Некоректний формат API');
+   const result=first.players.slice(),paging=Number.isInteger(first.total)&&first.total>=0;
+   const full=paging?first.total:total.playersTracked;
+   while(paging&&result.length<Math.min(want,full)){
+     const next=await json('/v1/stats/leaderboard?category='+encodeURIComponent(cat)+'&limit=100&offset='+result.length,c.signal);
+     if(!Array.isArray(next.players)||!next.players.length)break;
+     result.push(...next.players);
+   }
+   if(id!==generation)return;
+   summary=total;players=result;boardTotal=full;hasPaging=paging;boardCategory=cat;stale=false;
+   connection('online','API підключено');render();
+ }catch(e){
+   if(id!==generation)return;
+   stale=!!summary;connection('error','API недоступний');render();
+ }finally{
+   await statusTask;clearTimeout(timeout);if(id===generation)controller=null;
+ }
+}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t===btn)));render()}));
+$('category').addEventListener('change',()=>{pageSize=100;load()});
+$('search').addEventListener('input',render);$('refresh').addEventListener('click',load);
+$('more').addEventListener('click',()=>{pageSize+=100;load()});
+load();setInterval(()=>{if(!controller)load()},30000);
 })();
 </script>
 </body>
