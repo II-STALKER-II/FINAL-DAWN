@@ -62,6 +62,8 @@ footer{color:var(--muted);font-size:12px;margin-top:20px;display:flex;justify-co
   <h2 class="panel-title" id="apiTitle">Підключення до сервера статистики</h2>
   <div id="status" class="status" role="status" aria-live="polite">Автоматичне підключення до FINAL DAWN…</div>
   <p class="hint">Дані оновлюються кожні 30 секунд. Ручне налаштування адреси не потрібне.</p>
+  <div id="serverOnline" class="status" role="status">Перевірка онлайн сервера…</div>
+  <p id="onlineNames" class="hint" hidden></p>
 </section>
 
 <section class="cards" id="summary" aria-live="polite">
@@ -106,14 +108,16 @@ footer{color:var(--muted);font-size:12px;margin-top:20px;display:flex;justify-co
   let controller = null;
   let generation = 0;
   let loaded = false;
+  let lastCategory = "";
 
   const number = n => new Intl.NumberFormat('uk-UA').format(Number(n) || 0);
   const duration = seconds => {
     let s = Math.max(0, Math.floor(Number(seconds) || 0));
     const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
-    if (d) return `${d} д ${h} год`;
-    if (h) return `${h} год ${m} хв`;
-    return `${m} хв`;
+    const unit = (n, name) => new Intl.NumberFormat('uk-UA',{style:'unit',unit:name,unitDisplay:'long'}).format(n);
+    if (d) return unit(d,'day') + ' ' + unit(h,'hour');
+    if (h) return unit(h,'hour') + ' ' + unit(m,'minute');
+    return unit(m,'minute');
   };
   const setStatus = (message, type='') => {
     $('status').textContent = message;
@@ -148,18 +152,39 @@ footer{color:var(--muted);font-size:12px;margin-top:20px;display:flex;justify-co
   async function load() {
     controller?.abort();
     const request = ++generation;
+    const category = $('category').value;
+    if (lastCategory && lastCategory !== category) {
+      players = [];
+      $('rows').innerHTML = '<tr><td colspan="6" class="empty">Завантаження рейтингу…</td></tr>';
+    }
     const current = new AbortController();
     controller = current;
     const timer = setTimeout(() => current.abort(), 18000);
     try {
       if (!loaded) setStatus('Перевіряю з’єднання…');
+      const statusRequest = getJson('/v1/status', current.signal).then(server => {
+        if (request !== generation) return;
+        const valid = Number.isInteger(server.online) && server.online >= 0;
+        $('serverOnline').textContent = valid ? 'Сервер онлайн · Гравців зараз: ' + number(server.online) + '/50' : 'Онлайн сервера невідомий';
+        $('serverOnline').className = 'status ' + (valid ? 'ok' : 'warn');
+        const names = server.livePlayersAvailable && Array.isArray(server.livePlayers) ? server.livePlayers.map(p => p.name).filter(n => typeof n === 'string') : [];
+        $('onlineNames').textContent = names.length ? names.join(' · ') : '';
+        $('onlineNames').hidden = !names.length;
+      }).catch(() => {
+        if (request !== generation) return;
+        $('serverOnline').textContent = 'Статус сервера тимчасово недоступний';
+        $('serverOnline').className = 'status warn';
+        $('onlineNames').hidden = true;
+      });
       const [summary, board] = await Promise.all([
         getJson('/v1/stats/summary', current.signal),
-        getJson('/v1/stats/leaderboard?category=' + encodeURIComponent($('category').value) + '&limit=100', current.signal)
+        getJson('/v1/stats/leaderboard?category=' + encodeURIComponent(category) + '&limit=100', current.signal)
       ]);
+      await statusRequest;
       if (request !== generation) return;
       if (!summary.totals || !Array.isArray(board.players)) throw new Error('API повернув неочікуваний формат даних.');
       players = board.players;
+      lastCategory = category;
       const t = summary.totals;
       $('summary').innerHTML =
         card('Гравців у базі', number(summary.playersTracked)) +
@@ -177,6 +202,7 @@ footer{color:var(--muted);font-size:12px;margin-top:20px;display:flex;justify-co
       setStatus('API тимчасово недоступний. Повторна спроба автоматично через 30 секунд.' + (loaded ? ' Показано останні отримані дані.' : ''), 'error');
       if (!loaded) $('rows').innerHTML = '<tr><td colspan="6" class="empty">Очікуємо відновлення підключення…</td></tr>';
     } finally {
+      current.abort();
       clearTimeout(timer);
       if (request === generation) controller = null;
     }
