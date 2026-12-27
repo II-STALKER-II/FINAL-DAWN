@@ -52,7 +52,7 @@ footer{color:var(--muted);font-size:12px;margin-top:20px;display:flex;justify-co
 <main>
 <header>
   <div class="brand">FINAL DAWN / REACTOR</div>
-  <div id="connectionBadge" class="connection">API не підключено</div>
+  <div id="connectionBadge" class="connection">Підключення…</div>
 </header>
 
 <h1>Статистика гравців</h1>
@@ -60,13 +60,8 @@ footer{color:var(--muted);font-size:12px;margin-top:20px;display:flex;justify-co
 
 <section class="panel" aria-labelledby="apiTitle">
   <h2 class="panel-title" id="apiTitle">Підключення до сервера статистики</h2>
-  <div class="connection-row">
-    <input id="apiUrl" type="url" placeholder="https://your-cloudflare-tunnel.trycloudflare.com" autocomplete="url" spellcheck="false">
-    <button id="connectBtn">Підключити</button>
-    <button id="clearBtn" class="secondary" type="button">Очистити</button>
-  </div>
-  <p class="hint">Встав сюди повну HTTPS-адресу Cloudflare Tunnel без /v1/status та без кінцевого слеша. Адреса зберігається лише в цьому браузері.</p>
-  <div id="status" class="status">Вкажи адресу Cloudflare Tunnel, щоб завантажити статистику.</div>
+  <div id="status" class="status" role="status" aria-live="polite">Автоматичне підключення до FINAL DAWN…</div>
+  <p class="hint">Дані оновлюються кожні 30 секунд. Ручне налаштування адреси не потрібне.</p>
 </section>
 
 <section class="cards" id="summary" aria-live="polite">
@@ -106,10 +101,11 @@ footer{color:var(--muted);font-size:12px;margin-top:20px;display:flex;justify-co
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const STORAGE_KEY = 'fd_reactor_stats_api';
-  const categories = new Set(['aiKills','infectedKills','animalKills','playerKills','playtimeSeconds']);
+  const API = 'https://fd-webbridge-router.santer8.workers.dev';
   let players = [];
-  let currentApi = '';
+  let controller = null;
+  let generation = 0;
+  let loaded = false;
 
   const number = n => new Intl.NumberFormat('uk-UA').format(Number(n) || 0);
   const duration = seconds => {
@@ -124,14 +120,9 @@ footer{color:var(--muted);font-size:12px;margin-top:20px;display:flex;justify-co
     $('status').className = 'status ' + type;
     $('connectionBadge').textContent = type === 'ok' ? 'API ПІДКЛЮЧЕНО' : type === 'error' ? 'ПОМИЛКА ПІДКЛЮЧЕННЯ' : 'API НЕ ПІДКЛЮЧЕНО';
   };
-  const cleanBase = value => {
-    const u = new URL(value.trim());
-    if (u.protocol !== 'https:' && u.hostname !== '127.0.0.1' && u.hostname !== 'localhost') throw new Error('Використовуй HTTPS-адресу Cloudflare Tunnel.');
-    return u.origin + u.pathname.replace(/\/+$/, '');
-  };
-  const getJson = async path => {
-    const response = await fetch(currentApi + path, {cache:'no-store'});
-    if (!response.ok) throw new Error(`API повернув HTTP ${response.status} для ${path}`);
+  const getJson = async (path, signal) => {
+    const response = await fetch(API + path, {cache:'no-store', signal});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
   };
   const card = (label, value) => `<div class="card"><div class="value">${value}</div><div class="label">${label}</div></div>`;
@@ -155,15 +146,18 @@ footer{color:var(--muted);font-size:12px;margin-top:20px;display:flex;justify-co
   }
 
   async function load() {
-    const base = $('apiUrl').value.trim();
-    if (!base) { setStatus('Вкажи адресу Cloudflare Tunnel.'); return; }
+    controller?.abort();
+    const request = ++generation;
+    const current = new AbortController();
+    controller = current;
+    const timer = setTimeout(() => current.abort(), 18000);
     try {
-      currentApi = cleanBase(base);
-      setStatus('Перевіряю з’єднання…');
+      if (!loaded) setStatus('Перевіряю з’єднання…');
       const [summary, board] = await Promise.all([
-        getJson('/v1/stats/summary'),
-        getJson('/v1/stats/leaderboard?category=' + encodeURIComponent($('category').value) + '&limit=100')
+        getJson('/v1/stats/summary', current.signal),
+        getJson('/v1/stats/leaderboard?category=' + encodeURIComponent($('category').value) + '&limit=100', current.signal)
       ]);
+      if (request !== generation) return;
       if (!summary.totals || !Array.isArray(board.players)) throw new Error('API повернув неочікуваний формат даних.');
       players = board.players;
       const t = summary.totals;
@@ -175,30 +169,24 @@ footer{color:var(--muted);font-size:12px;margin-top:20px;display:flex;justify-co
         card('PvP-вбивства', number(t.playerKills)) +
         card('Сумарний час гри', duration(t.playtimeSeconds));
       $('updated').textContent = new Date(summary.updated).toLocaleString('uk-UA');
-      localStorage.setItem(STORAGE_KEY, currentApi);
+      loaded = true;
       setStatus('З’єднання успішне. Статистику завантажено.', 'ok');
       renderRows();
     } catch (error) {
-      setStatus(error.message + ' Перевір адресу Tunnel, доступність WebBridge та CORS.', 'error');
-      $('rows').innerHTML = '<tr><td colspan="6" class="empty">Не вдалося отримати статистику. Перевір підключення.</td></tr>';
+      if (request !== generation) return;
+      setStatus('API тимчасово недоступний. Повторна спроба автоматично через 30 секунд.' + (loaded ? ' Показано останні отримані дані.' : ''), 'error');
+      if (!loaded) $('rows').innerHTML = '<tr><td colspan="6" class="empty">Очікуємо відновлення підключення…</td></tr>';
+    } finally {
+      clearTimeout(timer);
+      if (request === generation) controller = null;
     }
   }
 
-  $('connectBtn').addEventListener('click', load);
   $('refreshBtn').addEventListener('click', load);
   $('category').addEventListener('change', load);
   $('search').addEventListener('input', renderRows);
-  $('clearBtn').addEventListener('click', () => {
-    localStorage.removeItem(STORAGE_KEY);
-    $('apiUrl').value = '';
-    currentApi = '';
-    players = [];
-    setStatus('Адресу API очищено.');
-    $('rows').innerHTML = '<tr><td colspan="6" class="empty">Очікування підключення…</td></tr>';
-  });
-
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) { $('apiUrl').value = saved; load(); }
+  load();
+  setInterval(() => { if (!controller) load(); }, 30000);
 })();
 </script>
 </body>
